@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Details – LabGuard AI</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-app">
+
+  <nav class="app-nav">
+    <div class="container nav-inner">
+      <a href="choose.html" class="logo">🔬 LabGuard AI</a>
+      <div class="nav-links">
+        <a href="choose.html" data-i18n="dashboard">Dashboard</a>
+        <a href="history.html" data-i18n="history">History</a>
+        <a href="profile.html" data-i18n="profile">Profile</a>
+        <select id="langSelect" class="lang-select" title="Language">
+          <option value="en">🌐 English</option>
+          <option value="ta">🌐 தமிழ்</option>
+          <option value="hi">🌐 हिंदी</option>
+        </select>
+        <button id="logoutBtn" class="btn btn-sm btn-outline" data-i18n="log_out">Log Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header-row">
+        <h1 class="page-title" id="reportTitle" data-i18n="report_details">Report Details</h1>
+        <a href="history.html" class="btn btn-outline" data-i18n="back_history">← Back to History</a>
+      </div>
+
+      <div id="loadingMsg" class="loading-msg">Loading report…</div>
+      <div id="alertBox" class="alert" style="display:none;"></div>
+
+      <!-- Meta info -->
+      <div id="reportMeta" class="report-meta card" style="display:none;">
+        <span id="metaDate" class="meta-item">📅 Date: –</span>
+        <span id="metaSource" class="meta-item">📥 Source: –</span>
+      </div>
+
+      <!-- Interpretation cards grid -->
+      <div id="resultsGrid" class="results-grid"></div>
+
+      <!-- Disclaimer -->
+      <p class="disclaimer-text" id="disclaimerText" style="display:none;"></p>
+
+      <div class="report-actions" id="reportActions" style="display:none;">
+        <button id="voiceBtn" class="btn btn-secondary">🔊 Play Voice Report</button>
+        <a href="compare.html" class="btn btn-primary">📊 Compare with Previous</a>
+        <a href="history.html" class="btn btn-outline" data-i18n="back_history">← Back to History</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/translations.js"></script>
+  <script src="assets/js/report.js"></script>
+</body>
+</html>

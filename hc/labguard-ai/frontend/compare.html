@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Reports – LabGuard AI</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="page-app">
+
+  <nav class="app-nav">
+    <div class="container nav-inner">
+      <a href="choose.html" class="logo">🔬 LabGuard AI</a>
+      <div class="nav-links">
+        <a href="choose.html">Dashboard</a>
+        <a href="history.html">History</a>
+        <a href="profile.html">Profile</a>
+        <button id="logoutBtn" class="btn btn-sm btn-outline">Log Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <h1 class="page-title">Compare Latest Reports</h1>
+
+      <div id="loadingMsg" class="loading-msg">Loading comparison…</div>
+      <div id="alertBox" class="alert" style="display:none;"></div>
+
+      <!-- Report date badges -->
+      <div id="dateBadges" class="date-badges" style="display:none;">
+        <div class="date-badge latest">
+          <span class="badge-label">Latest Report</span>
+          <span id="latestDate" class="badge-date">–</span>
+        </div>
+        <div class="date-badge previous">
+          <span class="badge-label">Previous Report</span>
+          <span id="prevDate" class="badge-date">–</span>
+        </div>
+      </div>
+
+      <!-- Comparison table -->
+      <div class="card" id="compareCard" style="display:none;">
+        <h2 class="card-title">Side-by-Side Comparison</h2>
+        <div class="table-wrapper">
+          <table class="compare-table" id="compareTable">
+            <thead>
+              <tr>
+                <th>Test</th>
+                <th>Latest</th>
+                <th>Previous</th>
+                <th>Change</th>
+                <th>Trend</th>
+              </tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bar chart: latest vs previous -->
+      <div class="card" id="barChartCard" style="display:none;">
+        <h2 class="card-title">📊 Latest vs Previous</h2>
+        <canvas id="barChart" height="120"></canvas>
+      </div>
+
+      <!-- Line chart: trends over time -->
+      <div class="card">
+        <h2 class="card-title">📈 Trends Over Time</h2>
+        <div class="chart-select-row">
+          <label for="trendSelect">Select parameter:</label>
+          <select id="trendSelect">
+            <option value="hemoglobin">Hemoglobin</option>
+            <option value="glucose">Fasting Glucose</option>
+            <option value="cholesterol">Total Cholesterol</option>
+            <option value="hdl">HDL</option>
+            <option value="ldl">LDL</option>
+            <option value="triglycerides">Triglycerides</option>
+          </select>
+        </div>
+        <canvas id="lineChart" height="120"></canvas>
+      </div>
+
+      <div class="report-actions">
+        <a href="choose.html" class="btn btn-primary">+ New Report</a>
+        <a href="history.html" class="btn btn-outline">📋 View History</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/compare.js"></script>
+</body>
+</html>

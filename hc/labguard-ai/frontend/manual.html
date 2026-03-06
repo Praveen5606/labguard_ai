@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual Entry – LabGuard AI</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-app">
+
+  <nav class="app-nav">
+    <div class="container nav-inner">
+      <a href="choose.html" class="logo">🔬 LabGuard AI</a>
+      <div class="nav-links">
+        <a href="choose.html" data-i18n="dashboard">Dashboard</a>
+        <a href="history.html" data-i18n="history">History</a>
+        <a href="profile.html" data-i18n="profile">Profile</a>
+        <select id="langSelect" class="lang-select" title="Language">
+          <option value="en">🌐 English</option>
+          <option value="ta">🌐 தமிழ்</option>
+          <option value="hi">🌐 हिंदी</option>
+        </select>
+        <button id="logoutBtn" class="btn btn-sm btn-outline" data-i18n="log_out">Log Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container narrow">
+      <h1 class="page-title" data-i18n="enter_lab_values">Enter Lab Values</h1>
+      <p class="page-sub" data-i18n="page_sub">Fill in the values from your lab report. Leave fields blank if not available.</p>
+
+      <div id="alertBox" class="alert" style="display:none;"></div>
+
+      <div class="card">
+        <form id="manualForm" novalidate>
+
+          <div class="form-group">
+            <label for="test_date">Test Date</label>
+            <input type="date" id="test_date" required>
+          </div>
+
+          <h3 class="form-section-title" data-i18n="blood_count">Blood Count</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hemoglobin"><span data-i18n="hemoglobin">Hemoglobin</span> <span class="unit-badge">g/dL</span></label>
+              <input type="number" id="hemoglobin" step="0.1" min="1" max="30" placeholder="e.g. 14.5">
+              <small class="help">Normal: M 13.5–17.5 · F 12–15.5</small>
+            </div>
+            <div class="form-group">
+              <label for="wbc"><span data-i18n="wbc">WBC</span> <span class="unit-badge">×10³/µL</span></label>
+              <input type="number" id="wbc" step="0.1" min="0.1" max="100" placeholder="e.g. 7.5">
+              <small class="help">Normal: 4–11</small>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rbc"><span data-i18n="rbc">RBC</span> <span class="unit-badge">×10⁶/µL</span></label>
+              <input type="number" id="rbc" step="0.01" min="0.5" max="15" placeholder="e.g. 4.8">
+              <small class="help">Normal: M 4.5–5.9 · F 4.0–5.2</small>
+            </div>
+            <div class="form-group">
+              <label for="platelets"><span data-i18n="platelets">Platelets</span> <span class="unit-badge">×10³/µL</span></label>
+              <input type="number" id="platelets" step="1" min="10" max="2000" placeholder="e.g. 250">
+              <small class="help">Normal: 150–450</small>
+            </div>
+          </div>
+
+          <h3 class="form-section-title" data-i18n="metabolic_panel">Metabolic Panel</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="glucose"><span data-i18n="glucose">Fasting Glucose</span> <span class="unit-badge">mg/dL</span></label>
+              <input type="number" id="glucose" step="1" min="10" max="600" placeholder="e.g. 90">
+              <small class="help">Normal: 70–99</small>
+            </div>
+          </div>
+
+          <h3 class="form-section-title" data-i18n="lipid_profile">Lipid Profile</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cholesterol"><span data-i18n="cholesterol">Total Cholesterol</span> <span class="unit-badge">mg/dL</span></label>
+              <input type="number" id="cholesterol" step="1" min="50" max="600" placeholder="e.g. 190">
+              <small class="help">Normal: &lt;200</small>
+            </div>
+            <div class="form-group">
+              <label for="hdl"><span data-i18n="hdl">HDL</span> <span class="unit-badge">mg/dL</span></label>
+              <input type="number" id="hdl" step="1" min="5" max="200" placeholder="e.g. 55">
+              <small class="help">Normal: 40–60</small>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ldl"><span data-i18n="ldl">LDL</span> <span class="unit-badge">mg/dL</span></label>
+              <input type="number" id="ldl" step="1" min="10" max="400" placeholder="e.g. 90">
+              <small class="help">Optimal: &lt;100</small>
+            </div>
+            <div class="form-group">
+              <label for="triglycerides"><span data-i18n="triglycerides">Triglycerides</span> <span class="unit-badge">mg/dL</span></label>
+              <input type="number" id="triglycerides" step="1" min="20" max="2000" placeholder="e.g. 130">
+              <small class="help">Normal: &lt;150</small>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+            🔍 Analyze Report
+          </button>
+        </form>
+      </div>
+
+      <p class="disclaimer-text">
+        ⚠️ This system provides informational insights only and does not replace professional medical advice.
+      </p>
+
+      <!-- ── Inline results ───────────────────────────────────────────── -->
+      <div id="resultsSection" style="display:none;">
+        <h2 class="results-heading" data-i18n="analysis_results">Analysis Results</h2>
+        <div id="resultsGrid" class="analyze-results-grid"></div>
+        <p class="disclaimer-text" id="analyzeDisclaimer"></p>
+        <div class="results-actions">
+          <button id="voiceBtn" class="btn btn-secondary">🔊 Play Voice Report</button>
+          <a href="history.html" class="btn btn-outline" data-i18n="view_history">View History</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/translations.js"></script>
+  <script src="assets/js/manual.js"></script>
+</body>
+</html>

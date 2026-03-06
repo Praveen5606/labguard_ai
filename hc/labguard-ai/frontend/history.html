@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report History – LabGuard AI</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-app">
+
+  <nav class="app-nav">
+    <div class="container nav-inner">
+      <a href="choose.html" class="logo">🔬 LabGuard AI</a>
+      <div class="nav-links">
+        <a href="choose.html">Dashboard</a>
+        <a href="history.html" class="active">History</a>
+        <a href="profile.html">Profile</a>
+        <button id="logoutBtn" class="btn btn-sm btn-outline">Log Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="page-header-row">
+        <h1 class="page-title">Report History</h1>
+        <a href="choose.html" class="btn btn-primary">+ New Report</a>
+      </div>
+
+      <div id="alertBox" class="alert" style="display:none;"></div>
+
+      <div id="loadingMsg" class="loading-msg">Loading reports…</div>
+
+      <div id="historyList"></div>
+
+      <div id="emptyMsg" class="empty-msg" style="display:none;">
+        <span class="empty-icon">📋</span>
+        <p>No reports yet. <a href="choose.html">Submit your first report →</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/history.js"></script>
+</body>
+</html>

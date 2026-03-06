@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – LabGuard AI</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-app">
+
+  <nav class="app-nav">
+    <div class="container nav-inner">
+      <a href="choose.html" class="logo">🔬 LabGuard AI</a>
+      <div class="nav-links">
+        <a href="choose.html" class="active">Dashboard</a>
+        <a href="history.html">History</a>
+        <a href="profile.html">Profile</a>
+        <button id="logoutBtn" class="btn btn-sm btn-outline">Log Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container">
+      <h1 class="page-title">How would you like to submit your lab results?</h1>
+      <p class="page-sub">Choose one of the options below to get started.</p>
+
+      <div class="choose-grid">
+        <!-- Manual Entry -->
+        <a href="manual.html" class="choose-card">
+          <span class="choose-icon">✏️</span>
+          <h2>Manual Entry</h2>
+          <p>Type in your lab values directly from your report.</p>
+          <span class="btn btn-primary choose-btn">Enter Values</span>
+        </a>
+
+        <!-- Upload Report -->
+        <a href="upload.html" class="choose-card">
+          <span class="choose-icon">📄</span>
+          <h2>Upload Lab Report</h2>
+          <p>Upload a PDF or photo of your lab report.</p>
+          <span class="btn btn-secondary choose-btn">Upload File</span>
+        </a>
+      </div>
+
+      <div class="quick-links">
+        <a href="history.html" class="btn btn-outline">📋 View Report History</a>
+        <a href="compare.html" class="btn btn-outline">📊 Compare Latest Reports</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/choose.js"></script>
+</body>
+</html>

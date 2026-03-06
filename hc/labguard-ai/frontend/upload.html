@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Report – LabGuard AI</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-app">
+
+  <nav class="app-nav">
+    <div class="container nav-inner">
+      <a href="choose.html" class="logo">🔬 LabGuard AI</a>
+      <div class="nav-links">
+        <a href="choose.html">Dashboard</a>
+        <a href="history.html">History</a>
+        <a href="profile.html">Profile</a>
+        <button id="logoutBtn" class="btn btn-sm btn-outline">Log Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="container narrow">
+      <h1 class="page-title">Upload Lab Report</h1>
+      <p class="page-sub">Upload a photo or PDF — values are extracted automatically. You can review and correct them before saving.</p>
+
+      <div id="alertBox" class="alert" style="display:none;"></div>
+
+      <!-- Step 1: Upload -->
+      <div class="card" id="stepUpload">
+        <h2 class="step-title">Step 1 – Choose File</h2>
+
+        <div
+          id="dropZone"
+          class="drop-zone"
+          ondragover="handleDragOver(event)"
+          ondragleave="handleDragLeave(event)"
+          ondrop="handleDrop(event)"
+          onclick="document.getElementById('fileInput').click()"
+        >
+          <span class="drop-icon">📁</span>
+          <p class="drop-hint">Drag &amp; drop here, or <strong>click to browse</strong></p>
+          <p class="drop-types">Supported: PNG, JPG, JPEG, PDF, BMP, TIFF (max 10 MB)</p>
+        </div>
+
+        <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.pdf,.bmp,.tiff,.tif" style="display:none;" onchange="onFileChosen(event)">
+
+        <div id="fileInfo" class="file-info" style="display:none;">
+          <span id="fileName" class="file-name"></span>
+          <button type="button" class="btn-icon-clear" onclick="clearFile()">✕</button>
+        </div>
+
+        <button type="button" id="extractBtn" class="btn btn-secondary btn-block" disabled onclick="runExtraction()">
+          🔍 Extract Values
+        </button>
+      </div>
+
+      <!-- Step 2: Review & confirm extracted values -->
+      <div class="card" id="stepReview" style="display:none;">
+        <h2 class="step-title">Step 2 – Review Extracted Values</h2>
+        <p class="step-sub">Check the values below. Correct any errors before saving.</p>
+
+        <div id="warningBox" class="alert alert-warning" style="display:none;"></div>
+
+        <form id="reviewForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Hemoglobin <span class="unit-badge">g/dL</span></label>
+              <input type="number" id="r_hemoglobin" step="0.1" min="1" max="30" placeholder="Not found">
+            </div>
+            <div class="form-group">
+              <label>Fasting Glucose <span class="unit-badge">mg/dL</span></label>
+              <input type="number" id="r_glucose" step="1" min="10" max="600" placeholder="Not found">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Total Cholesterol <span class="unit-badge">mg/dL</span></label>
+              <input type="number" id="r_cholesterol" step="1" placeholder="Not found">
+            </div>
+            <div class="form-group">
+              <label>HDL <span class="unit-badge">mg/dL</span></label>
+              <input type="number" id="r_hdl" step="1" placeholder="Not found">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>LDL <span class="unit-badge">mg/dL</span></label>
+              <input type="number" id="r_ldl" step="1" placeholder="Not found">
+            </div>
+            <div class="form-group">
+              <label>Triglycerides <span class="unit-badge">mg/dL</span></label>
+              <input type="number" id="r_triglycerides" step="1" placeholder="Not found">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>WBC <span class="unit-badge">×10³/µL</span></label>
+              <input type="number" id="r_wbc" step="0.1" min="0.1" max="100" placeholder="Not found">
+            </div>
+            <div class="form-group">
+              <label>RBC <span class="unit-badge">×10⁶/µL</span></label>
+              <input type="number" id="r_rbc" step="0.01" min="0.5" max="15" placeholder="Not found">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Platelets <span class="unit-badge">×10³/µL</span></label>
+              <input type="number" id="r_platelets" step="1" min="10" max="2000" placeholder="Not found">
+            </div>
+          </div>
+
+          <button type="submit" id="analyzeBtn" class="btn btn-primary btn-block">
+            🔍 Analyze Report
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 3: Inline analysis results -->
+      <div class="card" id="stepResults" style="display:none;">
+        <h2 class="step-title">Step 3 – Analysis Results</h2>
+
+        <div id="resultsGrid" class="analyze-results-grid"></div>
+
+        <p id="analyzeDisclaimer" class="disclaimer-text" style="margin-top:1rem;"></p>
+
+        <div class="report-actions" style="margin-top:1.5rem;">
+          <a href="history.html" class="btn btn-outline">📄 View History</a>
+          <button id="voiceBtn" class="btn btn-secondary" style="display:none;">🔊 Play Voice Report</button>
+        </div>
+      </div>
+
+      <p class="disclaimer-text">
+        ⚠️ This system provides informational insights only and does not replace professional medical advice.
+      </p>
+    </div>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/translations.js"></script>
+  <script src="assets/js/upload.js"></script>
+</body>
+</html>
